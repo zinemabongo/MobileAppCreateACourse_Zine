@@ -16,5 +16,31 @@
                 </methods>
             </class>
         </classes>
+            </test>
+
+    <test name = "Ndosi Add Course Test">
+        <classes>
+                <class name="Tests.AddCourseTest">
+                    <methods>
+<!--                        <include name="loginBeforeEachTest"/>-->
+                        <include name="createNewCourse"/>
+                        <include name="quitDriver"/>
+                    </methods>
+                </class>
+        </classes>
     </test>
+
+    <test name = "Ndosi Verify Course Added Test">
+        <classes>
+            <class name="Tests.CourseManagementTest">
+                <methods>
+                    <include name="loginAsAdmin"/>
+                    <include name="verifyCourseIsListed"/>
+                    <include name="selectCourseToDelete"/>
+                    <include name="quitDriver"/>
+                </methods>
+            </class>
+        </classes>
+</test>
+
 </suite>

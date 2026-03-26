@@ -13,8 +13,8 @@ import java.util.Properties;
 
 public class LoginPage {
 
-    AppiumDriver driver;
-    Properties config;
+    private AppiumDriver driver;
+    private Properties config;
     WebDriverWait wait;
 
     public LoginPage(AppiumDriver driver, Properties config) {
@@ -73,6 +73,18 @@ public class LoginPage {
 
     public void clickLoginButton() {
         getElement(loginButtonNative, loginButtonWeb).click();
+    }
+
+    // ✅ New convenience method
+    public AdminPage loginWithValidCredentials(String email, String password) {
+        clickBurgerMenuButton();
+        clickSignInButton();
+        enterEmail(email);
+        enterPassword(password);
+        clickLoginButton();
+
+        // Once login succeeds, return the next page object
+        return new AdminPage(driver, config);
     }
 
 }

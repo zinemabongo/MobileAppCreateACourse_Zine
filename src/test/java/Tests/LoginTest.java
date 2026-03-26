@@ -3,14 +3,13 @@ package Tests;
 import Base.BaseTest;
 import Utilities.ScreenshotUtils;
 import org.testng.annotations.Test;
-
 import java.io.IOException;
 
 public class LoginTest extends BaseTest {
 
     @Test
     public void SetUp() throws IOException {
-        //This is the setup metho from the BaseTest Class
+        //This is the setup method from the BaseTest Class
         setUp();
     }
     @Test(dependsOnMethods = "SetUp")

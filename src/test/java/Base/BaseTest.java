@@ -1,9 +1,12 @@
 package Base;
 
+import Pages.AdminPage;
+import Pages.CoursePage;
 import Pages.LoginPage;
 import Utilities.DriverFactory;
 import io.appium.java_client.AppiumDriver;
-
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.BeforeClass;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.Properties;
@@ -17,7 +20,10 @@ public class BaseTest {
     protected AppiumDriver driver;
     protected Properties config;
     protected LoginPage loginPage;
+    protected AdminPage adminPage;
+    protected CoursePage coursePage;
 
+    @BeforeClass
     public void setUp() throws IOException {
         //loading the config.properties file to read the configuration values for the test execution.
         config = new Properties();
@@ -28,14 +34,21 @@ public class BaseTest {
         DriverFactory.initDriver(config);
         driver = DriverFactory.getDriver();
 
-        //Initialise the LoginPage object here if you want to use it in the tests.
+        //Initialise page objects
         loginPage = new LoginPage(driver,config);
+        adminPage = new AdminPage(driver,config);
+        coursePage = new CoursePage(driver,config);
+
+        System.out.println("Driver initialized: " + driver);
+        System.out.println("LoginPage initialized: " + loginPage);
+        System.out.println("AdminPage initialized: " + adminPage);
+        System.out.println("CoursePage initialized: " + coursePage);
     }
 
-    //This method is responsible for cleaning up after the test execution. It quits the driver session.
+    @AfterClass
+//   This method is responsible for cleaning up after the test execution. It quits the driver session.
     public void tearDown() {
         DriverFactory.quitDriver();
     }
-
 
 }

@@ -3,7 +3,6 @@ package Utilities;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.android.options.UiAutomator2Options;
 import io.appium.java_client.ios.options.XCUITestOptions;
-
 import java.net.MalformedURLException;
 import java.net.URI;
 import java.util.Properties;
@@ -19,6 +18,8 @@ public class DriverFactory {
         String platformName = config.getProperty("platformName").trim();
         String executionType = config.getProperty("executionType").trim();
         String appiumUrl = config.getProperty("appiumServer").trim();
+        String appPackage = config.getProperty("appPackage").trim();
+        String appActivity = config.getProperty("appActivity").trim();
 
         if (platformName.equalsIgnoreCase("Android")) {
             try {
@@ -38,6 +39,11 @@ public class DriverFactory {
         UiAutomator2Options options = new UiAutomator2Options()
                 .setAutomationName(config.getProperty("automationName"))
                 .setPlatformName(config.getProperty("platformName"));
+                options.setAppPackage(config.getProperty("appPackage"));
+                options.setAppActivity(config.getProperty("appActivity"));
+//        options.setCapability("chromedriverExecutable", "/Users/zinemabongo/Downloads/chromedriver-mac-arm64/chromedriver");
+        options.setApp("/app/app-qa-release.apk");
+
 
         if (executionType.equalsIgnoreCase("mobileWeb")) {
             options.withBrowserName(config.getProperty("browserName"));
@@ -58,6 +64,8 @@ public class DriverFactory {
         XCUITestOptions options = new XCUITestOptions()
                 .setAutomationName(config.getProperty("automationName"))
                 .setPlatformName(config.getProperty("platformName"));
+//        options.setCapability("chromedriverExecutable", "/Users/zinemabongo/Downloads/chromedriver-mac-arm64/chromedriver");
+        options.setApp("/app/app-qa-release.apk");
 
         if (executionType.equalsIgnoreCase("mobileWeb")) {
             options.withBrowserName(config.getProperty("browserName"));
@@ -73,8 +81,6 @@ public class DriverFactory {
             driver.get(webUrl);
         }
     }
-
-
 
     public static AppiumDriver getDriver() {
 
