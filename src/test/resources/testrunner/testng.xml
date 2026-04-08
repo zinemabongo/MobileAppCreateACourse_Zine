@@ -18,19 +18,18 @@
         </classes>
             </test>
 
-    <test name = "Ndosi Add Course Test">
+    <test name="Ndosi Add Course Test">
         <classes>
-                <class name="Tests.AddCourseTest">
-                    <methods>
-<!--                        <include name="loginBeforeEachTest"/>-->
-                        <include name="createNewCourse"/>
-                        <include name="quitDriver"/>
-                    </methods>
-                </class>
+            <class name="Tests.AddCourseTest">
+                <methods>
+                    <include name="createNewCourse"/>
+                    <include name="quitDriver"/>
+                </methods>
+            </class>
         </classes>
     </test>
 
-    <test name = "Ndosi Verify Course Added Test">
+    <test name="Ndosi Verify Course Added Test">
         <classes>
             <class name="Tests.CourseManagementTest">
                 <methods>
@@ -41,6 +40,5 @@
                 </methods>
             </class>
         </classes>
-</test>
-
+    </test>
 </suite>
