@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile App Create a Course - Test Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { color: #333; }
+        .summary { background-color: #f4f4f4; padding: 10px; border-radius: 5px; }
+        .passed { color: green; }
+        .failed { color: red; }
+        .skipped { color: orange; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h1>Mobile App Create a Course - Automation Test Report</h1>
+    <div class="summary">
+        <h2>Test Summary</h2>
+        <p><strong>Total Tests:</strong> 8</p>
+        <p><strong>Passed:</strong> <span class="passed">5</span></p>
+        <p><strong>Failed:</strong> <span class="failed">1</span></p>
+        <p><strong>Skipped:</strong> <span class="skipped">2</span></p>
+        <p><strong>Test Suite Duration:</strong> 120.9 seconds</p>
+        <p><strong>Test Run Date:</strong> March 26, 2026</p>
+    </div>
+    <h2>Test Details</h2>
+    <table>
+        <tr>
+            <th>Test Class</th>
+            <th>Test Method</th>
+            <th>Status</th>
+            <th>Duration (ms)</th>
+        </tr>
+        <tr>
+            <td>Tests.AddCourseTest</td>
+            <td>createNewCourse</td>
+            <td class="passed">PASS</td>
+            <td>23455</td>
+        </tr>
+        <tr>
+            <td>Tests.AddCourseTest</td>
+            <td>quitDriver</td>
+            <td class="passed">PASS</td>
+            <td>873</td>
+        </tr>
+        <tr>
+            <td>Tests.CourseManagementTest</td>
+            <td>loginAsAdminTest</td>
+            <td class="passed">PASS</td>
+            <td>17854</td>
+        </tr>
+        <tr>
+            <td>Tests.CourseManagementTest</td>
+            <td>verifyCourseIsListed</td>
+            <td class="failed">FAIL</td>
+            <td>22597</td>
+        </tr>
+        <tr>
+            <td>Tests.CourseManagementTest</td>
+            <td>deleteCourseItem</td>
+            <td class="skipped">SKIP</td>
+            <td>0</td>
+        </tr>
+        <tr>
+            <td>Tests.CourseManagementTest</td>
+            <td>quitDriver</td>
+            <td class="skipped">SKIP</td>
+            <td>0</td>
+        </tr>
+        <tr>
+            <td>Tests.LoginTest</td>
+            <td>SetUp</td>
+            <td class="passed">PASS</td>
+            <td>2</td>
+        </tr>
+        <tr>
+            <td>Tests.LoginTest</td>
+            <td>LoginWithValidCredentials</td>
+            <td class="passed">PASS</td>
+            <td>11423</td>
+        </tr>
+        <tr>
+            <td>Tests.LoginTest</td>
+            <td>quitDriver</td>
+            <td class="passed">PASS</td>
+            <td>858</td>
+        </tr>
+    </table>
+    <h2>Failed Test Details</h2>
+    <p><strong>Test:</strong> Tests.CourseManagementTest.verifyCourseIsListed</p>
+    <p><strong>Error:</strong> NoSuchElementException - An element could not be located on the page using the given search parameters. Unable to scroll to course "Zine Mobile Auto".</p>
+    <p><strong>Recommendation:</strong> Verify that the course was successfully created in the previous test. Check UI selectors or app state.</p>
+</body>
+</html>
