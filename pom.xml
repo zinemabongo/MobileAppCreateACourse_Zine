@@ -24,7 +24,7 @@
                 <executions>
                     <execution>
                         <id>clean-reports</id>
-                        <phase>pre-clean</phase>
+                        <phase>clean</phase>
                         <goals>
                             <goal>clean</goal>
                         </goals>
@@ -32,6 +32,12 @@
                             <filesets>
                                 <fileset>
                                     <directory>target/surefire-reports</directory>
+                                </fileset>
+                                <fileset>
+                                    <directory>${basedir}</directory>
+                                    <includes>
+                                        <include>final_report.html</include>
+                                    </includes>
                                 </fileset>
                             </filesets>
                         </configuration>

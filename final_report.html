@@ -5,94 +5,61 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mobile App Create a Course - Test Report</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 20px; }
-        h1 { color: #333; }
-        .summary { background-color: #f4f4f4; padding: 10px; border-radius: 5px; }
-        .passed { color: green; }
-        .failed { color: red; }
-        .skipped { color: orange; }
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f9f9f9; }
+        .container { max-width: 1000px; margin: 0 auto; background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h1 { color: #333; text-align: center; }
+        .summary { background-color: #f4f4f4; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .stat-box { background-color: white; padding: 10px; border-radius: 4px; border-left: 4px solid #007bff; }
+        .stat-label { font-size: 12px; color: #666; text-transform: uppercase; }
+        .stat-value { font-size: 24px; font-weight: bold; margin-top: 5px; }
+        .passed { color: #28a745; border-left-color: #28a745; }
+        .failed { color: #dc3545; border-left-color: #dc3545; }
+        .skipped { color: #ffc107; border-left-color: #ffc107; }
+        .total { color: #007bff; border-left-color: #007bff; }
+        .test-info { margin-top: 20px; padding: 15px; background-color: #e8f4f8; border-radius: 5px; }
+        .test-info p { margin: 8px 0; }
+        .test-info strong { color: #333; }
         table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
-        th { background-color: #f2f2f2; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f2f2f2; font-weight: bold; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .test-pass { color: #28a745; font-weight: bold; }
+        .test-fail { color: #dc3545; font-weight: bold; }
+        .test-skip { color: #ffc107; font-weight: bold; }
+        .footer { text-align: right; color: #666; font-size: 12px; margin-top: 30px; border-top: 1px solid #ddd; padding-top: 10px; }
     </style>
 </head>
 <body>
-    <h1>Mobile App Create a Course - Automation Test Report</h1>
-    <div class="summary">
-        <h2>Test Summary</h2>
-        <p><strong>Total Tests:</strong> 8</p>
-        <p><strong>Passed:</strong> <span class="passed">5</span></p>
-        <p><strong>Failed:</strong> <span class="failed">1</span></p>
-        <p><strong>Skipped:</strong> <span class="skipped">2</span></p>
-        <p><strong>Test Suite Duration:</strong> 120.9 seconds</p>
-        <p><strong>Test Run Date:</strong> March 26, 2026</p>
+    <div class="container">
+        <h1>Mobile App Create a Course - Automation Test Report</h1>
+        <div class="summary">
+            <h2>Test Summary</h2>
+            <div class="summary-grid">
+                <div class="stat-box total">
+                    <div class="stat-label">Total Tests</div>
+                    <div class="stat-value">3</div>
+                </div>
+                <div class="stat-box passed">
+                    <div class="stat-label">Passed</div>
+                    <div class="stat-value">3</div>
+                </div>
+                <div class="stat-box failed">
+                    <div class="stat-label">Failed</div>
+                    <div class="stat-value">0</div>
+                </div>
+                <div class="stat-box skipped">
+                    <div class="stat-label">Skipped</div>
+                    <div class="stat-value">0</div>
+                </div>
+            </div>
+        </div>
+        <div class="test-info">
+            <p><strong>Test Suite Duration:</strong> 27 seconds</p>
+            <p><strong>Test Run Started:</strong> April 08, 2026 - 19:43:36</p>
+            <p><strong>Test Run Ended:</strong> April 08, 2026 - 19:44:03</p>
+        </div>
+        <div class="footer">Report generated: 2026-04-08 19:44:03</div>
     </div>
-    <h2>Test Details</h2>
-    <table>
-        <tr>
-            <th>Test Class</th>
-            <th>Test Method</th>
-            <th>Status</th>
-            <th>Duration (ms)</th>
-        </tr>
-        <tr>
-            <td>Tests.AddCourseTest</td>
-            <td>createNewCourse</td>
-            <td class="passed">PASS</td>
-            <td>23455</td>
-        </tr>
-        <tr>
-            <td>Tests.AddCourseTest</td>
-            <td>quitDriver</td>
-            <td class="passed">PASS</td>
-            <td>873</td>
-        </tr>
-        <tr>
-            <td>Tests.CourseManagementTest</td>
-            <td>loginAsAdminTest</td>
-            <td class="passed">PASS</td>
-            <td>17854</td>
-        </tr>
-        <tr>
-            <td>Tests.CourseManagementTest</td>
-            <td>verifyCourseIsListed</td>
-            <td class="failed">FAIL</td>
-            <td>22597</td>
-        </tr>
-        <tr>
-            <td>Tests.CourseManagementTest</td>
-            <td>deleteCourseItem</td>
-            <td class="skipped">SKIP</td>
-            <td>0</td>
-        </tr>
-        <tr>
-            <td>Tests.CourseManagementTest</td>
-            <td>quitDriver</td>
-            <td class="skipped">SKIP</td>
-            <td>0</td>
-        </tr>
-        <tr>
-            <td>Tests.LoginTest</td>
-            <td>SetUp</td>
-            <td class="passed">PASS</td>
-            <td>2</td>
-        </tr>
-        <tr>
-            <td>Tests.LoginTest</td>
-            <td>LoginWithValidCredentials</td>
-            <td class="passed">PASS</td>
-            <td>11423</td>
-        </tr>
-        <tr>
-            <td>Tests.LoginTest</td>
-            <td>quitDriver</td>
-            <td class="passed">PASS</td>
-            <td>858</td>
-        </tr>
-    </table>
-    <h2>Failed Test Details</h2>
-    <p><strong>Test:</strong> Tests.CourseManagementTest.verifyCourseIsListed</p>
-    <p><strong>Error:</strong> NoSuchElementException - An element could not be located on the page using the given search parameters. Unable to scroll to course "Zine Mobile Auto".</p>
-    <p><strong>Recommendation:</strong> Verify that the course was successfully created in the previous test. Check UI selectors or app state.</p>
 </body>
 </html>
